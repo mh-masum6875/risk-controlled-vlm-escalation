@@ -1,0 +1,5 @@
+# command dataset detector vlm view   (used by 08_diagnostics; run AFTER freeze-prompts and pool extraction)
+paraphrase-test sh17 yolo26s qwen3vl-4b crop_scene_def
+batch-check sh17 yolo26s qwen3vl-4b crop_scene_def
+batch-check dfire yolo26s qwen3vl-4b crop_scene_def
+batch-check cctv_gun yolo26s qwen3vl-4b crop_scene_def

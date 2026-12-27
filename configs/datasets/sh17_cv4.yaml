@@ -1,0 +1,33 @@
+# SH17: manufacturing PPE. Alert = a visible head with no safety helmet (derived label).
+name: sh17_cv4
+loader: sh17
+root: ${DATA_ROOT:-./data}/sh17
+# yaml with the 17 class names, from the SH17 GitHub repo (class order differs between copies,
+# so it is read from here, never assumed).
+names_yaml: ${DATA_ROOT:-./data}/sh17/sh17.yaml
+classes: [head_no_helmet, head_helmet]
+alert_classes: [head_no_helmet]
+helmet_overlap_threshold: 0.3   # |head ∩ helmet| / min(|head|, |helmet|) for "covered"
+iou_match: 0.5
+split_map: {train: train, val: pool}
+det_val_fraction: 0.1           # carved from train by group, used for checkpoint selection only
+pool_dedup: true
+leakage_filter: true       # remove pool frames with a pHash near-duplicate in the detector training split
+leakage_hamming: 4
+seed: 0
+grouping:
+  phash: true
+  max_hamming: 4
+  coarse_hamming: 10         # coarse group, sensitivity analysis
+  cluster_guard_fraction: 0.01   # clusters above this share of the pool are split at cluster_guard_split
+  cluster_guard_split: 2
+  cluster_guard_min_size: 5
+  regex: {}
+  # scene key from the file name (guarded: ignored if one key covers more than 20 percent of the frames). Not verified by hand
+  scene_regex:
+    sh17: '^(?P<g>.+?)[_-]?\d+$'
+camera: factory or workshop safety
+vlm_prompts:
+  head_no_helmet:
+    question: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?
+    definition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.

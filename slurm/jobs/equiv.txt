@@ -1,0 +1,7 @@
+# dataset detector   (used by 09_equiv: PyTorch FP16 versus TensorRT FP16 (YOLO26) / optimize_for_inference (RF-DETR) on 500 pool frames)
+sh17 yolo26s
+sh17 yolo26m
+sh17 rfdetr-s
+sh17 rfdetr-m
+dfire yolo26s
+cctv_gun yolo26s

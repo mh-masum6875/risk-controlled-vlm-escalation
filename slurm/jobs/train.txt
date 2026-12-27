@@ -1,0 +1,24 @@
+# dataset detector   (one line per array task; used by 02_train and 03_extract)
+sh17 yolo26s
+sh17 yolo26m
+sh17 rfdetr-s
+sh17 rfdetr-m
+dfire yolo26s
+dfire yolo26m
+dfire rfdetr-s
+dfire rfdetr-m
+cctv_gun yolo26s
+cctv_gun yolo26m
+cctv_gun rfdetr-s
+cctv_gun rfdetr-m
+cctv_gun_shift yolo26s
+# Training-seed replicates of YOLO26-S (tasks 14-19)
+sh17 yolo26s-seed1
+sh17 yolo26s-seed2
+dfire yolo26s-seed1
+dfire yolo26s-seed2
+cctv_gun yolo26s-seed1
+cctv_gun yolo26s-seed2
+# Dataset-shift rotations (tasks 20-21): YOLO26-S trained on two CCTV-Gun sources, third source held out.
+# The third rotation (train on MGD + USRT, hold out UCF) is task 13, cctv_gun_shift (identical to cctv_gun_shift_loso_ucf): do not train it twice.
+cctv_gun_shift_loso_usrt yolo26s

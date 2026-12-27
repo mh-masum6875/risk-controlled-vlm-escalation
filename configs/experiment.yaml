@@ -1,0 +1,62 @@
+# Calibration and evaluation protocol. The grid is fixed before any calibration data is seen.
+grid:
+  tau: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,
+        0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95]      # detector score thresholds
+  tau_v: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]             # VLM P(yes) thresholds
+  include_never: true      # allow τ_hi = inf (no alert without the VLM); grid size 1,729
+
+targets:
+  alpha: [0.05, 0.10, 0.20]   # frame-averaged false-alert proportion
+  beta: [0.10, 0.20, 0.30]    # frame-averaged miss proportion over frames with ground truth; null = no miss constraint
+  delta: [0.1, 0.05, 0.01]    # allowed probability that the calibration draw breaks a target; the main text uses figures.delta
+
+# Reservoir-partition design. P partitions; each splits the pool at random, whole groups at a
+# time, into a calibration reservoir and a test reservoir; calibration sets are drawn from the calibration
+# reservoir only; violation is judged on the whole test reservoir.
+partitions: 20
+draws_per_partition: 10      # 20 x 10 = 200 splits per calibration size
+reservoir_fraction: 0.5
+calibration_sizes: [250, 500, 1000, 2000]   # allowed: min_cal_units <= n <= max_cal_fraction x calibration reservoir
+min_cal_units: 250
+max_cal_fraction: 0.5
+min_test_units: 300
+test_subsample: 300          # descriptive second violation version on a random test subsample
+unit: frame                  # frame | group (average losses within each group, for correlated frames)
+unit_by_dataset: {cctv_gun: group}   # clip-level primary analysis for video-bearing data (calibration unit = clip)
+unit_sensitivity: [cctv_gun]         # also run the other unit (det_ltt, verify_all, ours_bonf, ours_pt) into alt_unit_<unit>/
+# group_key: coarse_group    # sensitivity: use this frames.parquet column as the group (e.g. the coarse pHash group)
+pvalue: hb           # hb (Hoeffding–Bentkus) | hoeffding | bentkus
+seed: 0
+design_effect: true   # writes design_effect.json: variance of clip-level over frame-level losses at the modal ours_bonf setting
+timing_reps: 20       # independent calibration sets timed for timing.json
+# Results folder: this file writes to $WORK_ROOT/results/. A copy under another name writes to
+# results_<name>/ (experiment_group.yaml -> results_group/), so sensitivity runs never overwrite the
+# main results; set `results_tag: null` in a copy to share results/ on purpose.
+# iou_match: 0.3     # sensitivity: re-match candidates to ground truth at this IoU (no GPU work)
+
+methods: [det_f1, det_empirical, det_ltt, verify_all, fixed_band, cascade_empirical,
+          ours_bonf, ours_pt, ours_lo_only, ours_hi_only,
+          fused_ltt, gate_ltt, best_f1_gate_all, ours_bonf_wsr, ours_pt_wsr, ctd_adapted,
+          ours_pt_prec, ours_per_class]   # ours_per_class runs only on pools with several alert classes (D-Fire)
+fixed_band: {tau_lo: 0.3, tau_hi: 0.6, tau_v: 0.5}
+pareto_testing: {opt_fraction: 0.3}
+ctd: {widths: [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]}   # half-widths of the delegation band
+
+# Feasibility map (finer targets than the evaluation grid) and required calibration size
+feasibility: {alpha: [0.01, 0.02, 0.05, 0.1, 0.15, 0.2], beta: [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5], extra_sizes: [4000]}
+
+# Prevalence sensitivity: keep every frame without events, and 100% / 10% / 1% of the frames with events
+prevalence: {fractions: [1.0, 0.1, 0.01], partitions: 10, methods: [det_ltt, verify_all, ours_bonf, ours_pt]}
+
+# Paired cost comparisons (method A against method B over splits where both returned a setting); defaults in eval/run.py
+# paired_pairs: [[ours_bonf, verify_all]]
+
+shift:
+  target_calibration_sizes: [50, 100, 250, 500, 1000]   # sizes above max_cal_fraction x target reservoir are skipped
+  min_cal_units: 0
+  min_test_units: 100
+  transfer_candidates: 16   # settings chosen on source frames for ours_transfer
+  methods: [det_ltt, verify_all, ours_bonf, ours_pt]
+  per_video: {k: [50, 100, 250], max_videos: 30, draws: 3}   # k frames from ONE target video, test on all other target videos
+
+figures: {alpha: 0.1, beta: 0.2, n_cal: 1000, delta: 0.1}

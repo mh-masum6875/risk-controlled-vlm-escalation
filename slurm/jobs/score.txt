@@ -1,0 +1,51 @@
+# dataset detector vlm view   (used by 04_score and 05_evaluate)
+# Main runs: every detector with the 4B verifier and the default view (RQ1, RQ2, RQ3 detector family)
+sh17 yolo26s qwen3vl-4b crop_scene_def
+sh17 yolo26m qwen3vl-4b crop_scene_def
+sh17 rfdetr-s qwen3vl-4b crop_scene_def
+sh17 rfdetr-m qwen3vl-4b crop_scene_def
+dfire yolo26s qwen3vl-4b crop_scene_def
+dfire yolo26m qwen3vl-4b crop_scene_def
+dfire rfdetr-s qwen3vl-4b crop_scene_def
+dfire rfdetr-m qwen3vl-4b crop_scene_def
+cctv_gun yolo26s qwen3vl-4b crop_scene_def
+cctv_gun yolo26m qwen3vl-4b crop_scene_def
+cctv_gun rfdetr-s qwen3vl-4b crop_scene_def
+cctv_gun rfdetr-m qwen3vl-4b crop_scene_def
+# VLM size (RQ3), YOLO26-S only
+sh17 yolo26s qwen3vl-2b crop_scene_def
+sh17 yolo26s qwen3vl-8b crop_scene_def
+dfire yolo26s qwen3vl-2b crop_scene_def
+dfire yolo26s qwen3vl-8b crop_scene_def
+cctv_gun yolo26s qwen3vl-2b crop_scene_def
+cctv_gun yolo26s qwen3vl-8b crop_scene_def
+# What the VLM sees (RQ3), YOLO26-S + 4B
+sh17 yolo26s qwen3vl-4b crop
+sh17 yolo26s qwen3vl-4b crop_scene
+dfire yolo26s qwen3vl-4b crop
+dfire yolo26s qwen3vl-4b crop_scene
+cctv_gun yolo26s qwen3vl-4b crop
+cctv_gun yolo26s qwen3vl-4b crop_scene
+# Camera shift (RQ4)
+cctv_gun_shift yolo26s qwen3vl-4b crop_scene_def
+# Other VLM families, 4B class (RQ3), YOLO26-S (tasks 26-31)
+sh17 yolo26s qwen35-4b crop_scene_def
+dfire yolo26s qwen35-4b crop_scene_def
+cctv_gun yolo26s qwen35-4b crop_scene_def
+sh17 yolo26s gemma4-e4b crop_scene_def
+dfire yolo26s gemma4-e4b crop_scene_def
+cctv_gun yolo26s gemma4-e4b crop_scene_def
+# Detector training seeds (RQ3), 4B verifier (tasks 32-37)
+sh17 yolo26s-seed1 qwen3vl-4b crop_scene_def
+sh17 yolo26s-seed2 qwen3vl-4b crop_scene_def
+dfire yolo26s-seed1 qwen3vl-4b crop_scene_def
+dfire yolo26s-seed2 qwen3vl-4b crop_scene_def
+cctv_gun yolo26s-seed1 qwen3vl-4b crop_scene_def
+cctv_gun yolo26s-seed2 qwen3vl-4b crop_scene_def
+# Large verifier, TWO GPUs per task (tasks 38-40): sbatch --gpus=2 --array=38-40 slurm/04_score.sbatch
+sh17 yolo26s qwen3vl-30b-a3b crop_scene_def
+dfire yolo26s qwen3vl-30b-a3b crop_scene_def
+cctv_gun yolo26s qwen3vl-30b-a3b crop_scene_def
+# Dataset-shift rotations (tasks 41-42, one GPU each). Ids 1-40 above are unchanged.
+# The UCF rotation is task 25 (cctv_gun_shift).
+cctv_gun_shift_loso_usrt yolo26s qwen3vl-4b crop_scene_def

@@ -1,0 +1,17 @@
+# run dataset detector vlm view   (used by 10_sensitivity (all 13 lines, CPU) and 10a_sensitivity_unfiltered (lines 11-13, GPU))
+# run = the experiment config configs/experiment_<run>.yaml; results go to $WORK_ROOT/results_<run>/ (never to results/).
+# Lines 1-10 read the cached candidates and VLM scores of the main run (yolo26s + qwen3vl-4b), no GPU work.
+# Lines 11-13 evaluate <ds>_unfiltered; 10a_sensitivity_unfiltered must have extracted and scored them first.
+unit sh17 yolo26s qwen3vl-4b crop_scene_def
+unit dfire yolo26s qwen3vl-4b crop_scene_def
+unit cctv_gun yolo26s qwen3vl-4b crop_scene_def
+group sh17 yolo26s qwen3vl-4b crop_scene_def
+group dfire yolo26s qwen3vl-4b crop_scene_def
+group cctv_gun yolo26s qwen3vl-4b crop_scene_def
+iou03 dfire yolo26s qwen3vl-4b crop_scene_def
+hoeffding sh17 yolo26s qwen3vl-4b crop_scene_def
+hoeffding dfire yolo26s qwen3vl-4b crop_scene_def
+hoeffding cctv_gun yolo26s qwen3vl-4b crop_scene_def
+unfiltered sh17_unfiltered yolo26s qwen3vl-4b crop_scene_def
+unfiltered dfire_unfiltered yolo26s qwen3vl-4b crop_scene_def
+unfiltered cctv_gun_unfiltered yolo26s qwen3vl-4b crop_scene_def

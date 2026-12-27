@@ -1,0 +1,16 @@
+# Tiny protocol for the smoke test only: checks that the evaluation runs, not what it finds.
+grid:
+  tau: [0.05, 0.25, 0.5, 0.75]
+  tau_v: [0.3, 0.5, 0.7]
+  include_never: true
+targets: {alpha: [0.2], beta: [0.3], delta: 0.1}
+calibration_sizes: [20]
+n_splits: 5
+min_test_units: 10
+unit: frame
+pvalue: hb
+seed: 0
+methods: [det_f1, det_ltt, verify_all, ours_bonf, ours_pt]
+fixed_band: {tau_lo: 0.25, tau_hi: 0.5, tau_v: 0.5}
+pareto_testing: {opt_fraction: 0.3}
+figures: {alpha: 0.2, beta: 0.3, n_cal: 20}

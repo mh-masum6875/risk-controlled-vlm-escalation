@@ -1,0 +1,5 @@
+# dataset detector vlm view   (used by 04a_score_detval: prompt development on the detector checkpoint-selection split)
+# Qwen3-VL-4B-Instruct only. Needs `rcc extract --splits det_val` from 03_extract (YOLO26-S tasks).
+sh17 yolo26s qwen3vl-4b crop_scene_def
+dfire yolo26s qwen3vl-4b crop_scene_def
+cctv_gun yolo26s qwen3vl-4b crop_scene_def

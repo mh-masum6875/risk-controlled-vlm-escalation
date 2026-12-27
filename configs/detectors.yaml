@@ -1,0 +1,62 @@
+# Detectors (two families x two sizes). Training arguments are passed straight to
+# Recipe change 15 Nov 2026: YOLO batch 32->128, RF-DETR batch 8x2->32x1, so GPU memory stays above the DICC 32 GB threshold.
+# Ultralytics `model.train` and RF-DETR `model.train`; adjust epochs if a DICC job hits its time limit.
+#
+# Seeds and determinism: EVERY detector run uses the same handling:
+# `seed` and `deterministic: true` are set explicitly in each entry. The main runs use seed 0; the two
+# YOLO26-S replicates use seeds 1 and 2. RF-DETR is trained with seed 0 (not its library default): rcc seeds
+# python, numpy and torch itself (rccascade.detect.train.seed_everything, deterministic kernels with
+# warn_only) and passes `seed` to RF-DETR's trainer when this version accepts it; detector.json records
+# whether it did ("seed_passed_to_trainer"). tests/test_gpu_side_config.py checks that no entry omits them.
+detectors:
+  yolo26s:
+    family: yolo
+    weights: yolo26s.pt          # downloaded by `rcc download-weights` (Ultralytics >= 8.4)
+    train_args: {epochs: 100, imgsz: 640, batch: 128, patience: 20, seed: 0, deterministic: true, workers: 16}
+  yolo26m:
+    family: yolo
+    weights: yolo26m.pt
+    train_args: {epochs: 100, imgsz: 640, batch: 128, patience: 20, seed: 0, deterministic: true, workers: 16}
+  # Training-seed replicates of the main detector (RQ3: how much does the result move with retraining?)
+  yolo26s-seed1:
+    family: yolo
+    weights: yolo26s.pt
+    train_args: {epochs: 100, imgsz: 640, batch: 128, patience: 20, seed: 1, deterministic: true, workers: 16}
+  yolo26s-seed2:
+    family: yolo
+    weights: yolo26s.pt
+    train_args: {epochs: 100, imgsz: 640, batch: 128, patience: 20, seed: 2, deterministic: true, workers: 16}
+  rfdetr-s:
+    family: rfdetr
+    model_class: RFDETRSmall
+    train_args: {epochs: 50, batch_size: 32, grad_accum_steps: 1, lr: 1.0e-4, early_stopping: true, seed: 0, deterministic: true}
+  rfdetr-m:
+    family: rfdetr
+    model_class: RFDETRMedium
+    train_args: {epochs: 50, batch_size: 32, grad_accum_steps: 1, lr: 1.0e-4, early_stopping: true, seed: 0, deterministic: true}
+
+# Candidate extraction (shared by all detectors)
+#
+# NMS handling. Two different things are called NMS here:
+#   ultralytics_iou      passed to Ultralytics predict(iou=...). If the YOLO26 head is end-to-end (NMS-free),
+#                        this argument changes nothing. `rcc extract` probes this on the first `probe_frames`
+#                        frames (predicts with iou 0.7 and 1.0, compares counts) and writes the result and the
+#                        head description to candidates/<ds>/<det>/meta.json under "head" and to the log.
+#   candidate_nms_iou    class-wise NMS that rcc itself applies to the candidates of EVERY detector (YOLO26,
+#                        RF-DETR), so the candidate rule is identical. This is the NMS the paper reports.
+#   yolo_end2end         null = leave the Ultralytics default head behaviour; true or false switches the YOLO26
+#                        head's end2end flag before inference (the run fails if the head has no such switch).
+extract:
+  conf: 0.05              # every alert-class detection at or above this score is a candidate
+  ultralytics_iou: 0.7    # Ultralytics predict(iou=); may be a no-op for the end-to-end head (probed, logged)
+  nms_iou: 0.7            # legacy alias of ultralytics_iou (read only if ultralytics_iou is absent)
+  candidate_nms_iou: 0.7  # class-wise NMS applied by rcc to all detectors' candidates
+  yolo_end2end: null      # null | true | false
+  probe_frames: 32        # frames used by the head probe
+  max_det: 100
+  top_k: 30               # at most this many candidates per frame, highest scores first
+  batch: 16
+  imgsz: 640
+  half: true
+  rfdetr_optimize: false  # candidates are extracted with PyTorch FP16 / unoptimised RF-DETR; `rcc bench-equiv`
+                          # compares them with TensorRT / optimize_for_inference

@@ -1,0 +1,33 @@
+# CCTV-Gun: handguns in real CCTV frames (USRT, UCF), in-distribution setting.
+name: cctv_gun_pvB
+loader: cctv_gun
+root: ${DATA_ROOT:-./data}/CCTV-Gun/data     # the repo's data/ folder after its copy scripts
+classes: [handgun, person]
+alert_classes: [handgun]
+iou_match: 0.5
+split_map:
+  usrt: {train: train, val: det_val, test: pool}
+  ucf:  {train: train, val: det_val, test: pool}
+domain: {usrt: source, ucf: source}
+pool_dedup: true
+leakage_filter: true
+leakage_hamming: 4
+seed: 0
+grouping:
+  phash: true
+  max_hamming: 4
+  coarse_hamming: 10
+  cluster_guard_fraction: 0.01
+  cluster_guard_split: 2
+  cluster_guard_min_size: 5
+  # UCF frames come from videos; group frames of one video. The guard in grouping.py ignores a
+  # pattern that would put more than 20% of a source's frames in one group.
+  regex:
+    ucf: '^(?P<g>.+?)[_-]?\d+$'
+  scene_regex:
+    usrt: '^(?P<g>.+?)[_-]?\d+$'
+camera: indoor and outdoor CCTV
+vlm_prompts:
+  handgun:
+    question: Is there a handgun in this image?
+    definition: An alert means a handgun is visible, held or carried.

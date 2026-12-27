@@ -1,0 +1,33 @@
+# D-Fire: fire and smoke. Both classes raise alerts.
+name: dfire
+loader: dfire
+root: ${DATA_ROOT:-./data}/dfire
+class_map: auto        # or {fire: 1, smoke: 0}; auto infers it from the published box counts
+classes: [fire, smoke]
+alert_classes: [fire, smoke]
+iou_match: 0.5         # smoke has fuzzy borders; configs/experiment_iou03.yaml repeats the evaluation at IoU 0.3
+split_map: {train: train, val: det_val, test: pool}
+det_val_fraction: 0.1  # used only if the download has no val split
+pool_dedup: true
+leakage_filter: true       # remove pool frames with a pHash near-duplicate in the detector training split
+leakage_hamming: 4
+seed: 0
+grouping:
+  phash: true
+  max_hamming: 4
+  coarse_hamming: 10         # coarse group, sensitivity analysis
+  cluster_guard_fraction: 0.01   # clusters above this share of the pool are split at cluster_guard_split
+  cluster_guard_split: 2
+  cluster_guard_min_size: 5
+  regex: {}
+  # scene key from the file name (guarded: ignored if one key covers more than 20 percent of the frames). Not verified by hand
+  scene_regex:
+    dfire: '^(?P<g>.+?)[_-]?\d+$'
+camera: outdoor and indoor surveillance
+vlm_prompts:
+  fire:
+    question: Does the close-up show visible flames?
+    definition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.
+  smoke:
+    question: Does the close-up show smoke from a fire?
+    definition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.
