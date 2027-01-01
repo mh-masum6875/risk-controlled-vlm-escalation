@@ -1,0 +1,4 @@
+a,b,fa_a,fa_b,diff_pp,ci_lo,ci_hi
+results/reanalysis/dfire_yolo26m/scores.npz:none,results/reanalysis/dfire_yolo26s/scores.npz:qwen3vl-4b,0.541,0.111,0.43,-0.002,0.911
+results/reanalysis/dfire_rfdetr-m/scores.npz:none,results/reanalysis/dfire_rfdetr-s/scores.npz:qwen3vl-4b,0.265,0.062,0.203,-0.119,0.536
+results/reanalysis/dfire_yolo26s/scores.npz:none,results/reanalysis/dfire_yolo26m/scores.npz:none,0.951,0.541,0.41,-0.2,1.018

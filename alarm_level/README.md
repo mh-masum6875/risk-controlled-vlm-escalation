@@ -6,6 +6,7 @@ Code and results for the paper "Vision-language rescoring of top-ranked detectio
 
 - `code/alarm_verifiers.py` builds frame features from the detector candidates, adds one or more verifier scores for the top-ranked candidate of each frame, fits the cross-fitted gradient-boosted frame classifier on scene-disjoint folds, and writes the false-alert frontier, paired frame-bootstrap contrasts and the exact-binomial risk-control results.
 - `code/reanalysis.py` produces the statistics reported in the paper: false-alert rates at 10 % miss read from the lower convex hull, paired differences on the hull with 95 % intervals from a scene-cluster bootstrap, the confidence-region arms together with an automatic-acceptance cascade (every frame with S ≥ 0.6 alerts), and the exact-binomial calibration and population-truth check with the development and testing subsets of the calibration part separated by scene cluster.
+- `code/cross_detector.py` compares two detectors on the same frozen D-Fire frames with the same hull and scene-cluster bootstrap (`results/reanalysis/cross_detector_frozen.csv`, Section 5.6).
 - `code/ablation_cg.py` runs the confidence-region intervention (uncertain only, confident only, random at the confident budget, all top-ranked, permuted answers, veto only).
 - `code/popcheck.py` runs the population-truth check of the calibration procedure on saved scores.
 - `code/sup_verifier.py` exports the top-ranked crops and computes the cheaper verifiers: a logistic head on YOLO26-S embeddings, SigLIP zero-shot and a SigLIP linear probe.
