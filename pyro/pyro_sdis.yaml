@@ -1,0 +1,31 @@
+# Pyro-SDIS: wildfire smoke seen by fixed hilltop cameras of French fire services (Pyronear). Alert = smoke.
+name: pyro_sdis
+loader: pyro_sdis
+root: ${DATA_ROOT:-./data}/pyro_sdis
+classes: [smoke]
+alert_classes: [smoke]
+iou_match: 0.5
+split_map: {train: train, val: pool}
+det_val_fraction: 0.1           # carved from train by group (whole cameras), checkpoint selection only
+pool_dedup: true
+leakage_filter: true
+leakage_hamming: 4
+seed: 0
+grouping:
+  phash: true
+  max_hamming: 4
+  coarse_hamming: 10
+  cluster_guard_fraction: 0.01
+  cluster_guard_split: 2
+  cluster_guard_min_size: 5
+  # one video key per camera (file names are <partner-camera>__<stem>); pyro/merge_camera.py then joins
+  # each camera's frames into one coarse group, so folds hold out whole cameras
+  regex:
+    pyro: '^(?P<g>.+?)__'
+  scene_regex: {}
+# camera text and smoke prompt copied unchanged from dfire.yaml, where they were frozen
+camera: outdoor and indoor surveillance
+vlm_prompts:
+  smoke:
+    question: Does the close-up show smoke from a fire?
+    definition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.
