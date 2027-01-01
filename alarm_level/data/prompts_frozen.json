@@ -1,0 +1,1033 @@
+{
+  "hash": "ed509790a2e7431081700b6a965b3f18ade386bb198ddeed1d19c8af4e7caa95",
+  "shared": "40d2ccbfd66b3a7047a523d86bda0f2edb88f086880fbae77d5e5c9c93765b5d",
+  "datasets": {
+    "cctv_gun": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_cv0": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_cv1": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_cv2": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_cv3": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_cv4": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_pvA": "81807140a4c397ad96cd5aa70627f0ddeb05045618dcd8786eb90e8068391af3",
+    "cctv_gun_pvB": "76768349e91da350b9afce1e035ccf5455f7b4f34209326bd3ed97df6d289288",
+    "cctv_gun_shift": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_shift_loso_ucf": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_shift_loso_usrt": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "cctv_gun_unfiltered": "c8e537aa6e82cfef7044ae2e9d05103967faa90cdb78a6d821ce980661163885",
+    "dfire": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_cv0": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_cv1": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_cv2": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_cv3": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_cv4": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "dfire_pvA": "746c9ede2e324546e1d68b8f83839e507adabe7a4983c371868792c0207bea3e",
+    "dfire_pvB": "943d0a9ccf8c18be1c129fd0d322b8bd35fa3bfe618400915bd07dd62f358e4f",
+    "dfire_unfiltered": "46dcc27588b26c48991b5784c5bd75c08d0d36cf5fa7b3c9882f816729c57c95",
+    "sh17": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_cv0": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_cv1": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_cv2": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_cv3": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_cv4": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136",
+    "sh17_pvA": "799eea62b8ebc11753f03331b7fd264b382d5204c6360ca4ff14caf3adc9093c",
+    "sh17_pvB": "c0f6d05325296dedf8bc1022825ecda45bbd0e4ee79e9cd0115f2dada3b4994f",
+    "sh17_unfiltered": "bb03530464d6ac53f862d317ee1dfdb796386139260581efeefb43cdfe393136"
+  },
+  "created_at": "2026-11-25T01:45:35.569787+00:00",
+  "developed_on": "det_val",
+  "developed_with": "qwen3vl-4b",
+  "spec": {
+    "shared": {
+      "views": [
+        "crop",
+        "crop_scene",
+        "crop_scene_def"
+      ],
+      "crop": {
+        "pad": 1.5,
+        "min_side": 32,
+        "max_side": 448,
+        "min_long_side": 224
+      },
+      "scene": {
+        "max_side": 768
+      },
+      "jpeg_quality_default": 90,
+      "parsing": {
+        "answer_token": "first generated token only (max_tokens=1), greedy (temperature=0)",
+        "candidates_considered": "top_logprobs tokens of that first position (default 20)",
+        "yes_variants": "tokens equal to 'yes' after normalisation",
+        "no_variants": "tokens equal to 'no' after normalisation",
+        "normalisation": "strip whitespace, strip the characters .,!: from both ends, lower-case",
+        "p_yes": "exp(lse(yes)) / (exp(lse(yes)) + exp(lse(no))) over the logprobs of the variants",
+        "only_yes_present": 1.0,
+        "only_no_present": 0.0,
+        "neither_present": "NaN, stored as no_answer=True; evaluation uses p=0.5 for these"
+      },
+      "models": {
+        "gemma4-e4b": {
+          "hf_id": "google/gemma-4-E4B-it",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": {
+            "image": 2,
+            "audio": 0
+          }
+        },
+        "qwen35-4b": {
+          "hf_id": "Qwen/Qwen3.5-4B",
+          "chat_template_kwargs": {
+            "enable_thinking": false
+          },
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": null
+        },
+        "qwen3vl-2b": {
+          "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+          "chat_template_kwargs": {},
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": null
+        },
+        "qwen3vl-30b-a3b": {
+          "hf_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+          "chat_template_kwargs": {},
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": null
+        },
+        "qwen3vl-4b": {
+          "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+          "chat_template_kwargs": {},
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": null
+        },
+        "qwen3vl-8b": {
+          "hf_id": "Qwen/Qwen3-VL-8B-Instruct",
+          "chat_template_kwargs": {},
+          "top_logprobs": 20,
+          "limit_mm_per_prompt": null
+        }
+      },
+      "paraphrases": {
+        "sh17": {
+          "head_no_helmet": [
+            {
+              "name": "p1_bare_head",
+              "invert": false,
+              "question": "Is the head in the close-up bare, with no safety helmet or hard hat on it?",
+              "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves do not count as helmets."
+            },
+            {
+              "name": "p2_missing_helmet",
+              "invert": false,
+              "question": "Is this person missing the required safety helmet (hard hat)?",
+              "definition": "The alert applies when a visible head carries no hard hat. A cap, hood, hair net or headscarf is not a hard hat."
+            },
+            {
+              "name": "p3_helmet_worn",
+              "invert": true,
+              "question": "Is the head in the close-up protected by a safety helmet (hard hat)?",
+              "definition": "A safety helmet or hard hat is a rigid protective helmet. Caps, hoods, hair nets and headscarves are not helmets."
+            }
+          ]
+        }
+      },
+      "seed": 0,
+      "code": {
+        "crop_view": "6645235c2faa6d35b73a2940ca0ca64e5434605603702301239cd35e897456a9",
+        "scene_view": "bbb0abdd475e663edc326531d25721cbee0346efb3bf67863e687872e79abc7a",
+        "to_data_url": "126ad38028a911fe00e9df3e790c1d5c6d2dddf5797b1b264bc075acc4dc545f",
+        "build_text": "45ecf69d0cb1044767f74f5499287d584e1fa29f9f53377d5735cf166fda9ce2",
+        "build_messages": "51233e839eeb24df1eb1e8c63dc3dbcbd7657174b9801664a2dcabe06677d41b",
+        "_conversation": "14c190e7e627e8cbbb662ac6c7541345c92457f966be1e6ba2dcd2a1f18a8f20",
+        "_norm": "0279f621365d72b8688965f96aeefaa2f3a600d0d4f1b15fbf1e4016fb6b4175",
+        "yes_probability": "3a382b0338b7a2c4f4ee77a46dffdf2c0d9f84a51b451428f902ad5cbecac3c0"
+      }
+    },
+    "datasets": {
+      "cctv_gun": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_cv0": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_cv1": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_cv2": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_cv3": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_cv4": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_pvA": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_pvB": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Is there a handgun in this image?",
+            "definition": "An alert means a handgun is visible, held or carried."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is there a handgun in this image?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is there a handgun in this image?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried.\nQuestion: Is there a handgun in this image?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_shift": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_shift_loso_ucf": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_shift_loso_usrt": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "cctv_gun_unfiltered": {
+        "classes": [
+          "handgun",
+          "person"
+        ],
+        "alert_classes": [
+          "handgun"
+        ],
+        "camera": "indoor and outdoor CCTV",
+        "vlm_prompts": {
+          "handgun": {
+            "question": "Does the close-up show a handgun (pistol or revolver)?",
+            "definition": "An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "handgun": "You are checking an automatic alert from a indoor and outdoor CCTV camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a handgun is visible, held or carried. Phones, wallets, tools and other hand-held objects are not handguns.\nQuestion: Does the close-up show a handgun (pistol or revolver)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_cv0": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_cv1": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_cv2": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_cv3": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_cv4": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_pvA": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_pvB": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Is there fire in this image?",
+            "definition": "An alert means visible flames from a fire."
+          },
+          "smoke": {
+            "question": "Is there smoke in this image?",
+            "definition": "An alert means smoke rising from a fire."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is there fire in this image?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is there smoke in this image?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is there fire in this image?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is there smoke in this image?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire.\nQuestion: Is there fire in this image?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire.\nQuestion: Is there smoke in this image?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "dfire_unfiltered": {
+        "classes": [
+          "fire",
+          "smoke"
+        ],
+        "alert_classes": [
+          "fire",
+          "smoke"
+        ],
+        "camera": "outdoor and indoor surveillance",
+        "vlm_prompts": {
+          "fire": {
+            "question": "Does the close-up show visible flames?",
+            "definition": "An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire."
+          },
+          "smoke": {
+            "question": "Does the close-up show smoke from a fire?",
+            "definition": "An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "fire": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means visible flames from a fire. Sunsets, lamps, reflections, and red or orange objects are not fire.\nQuestion: Does the close-up show visible flames?\nAnswer with Yes or No only.",
+            "smoke": "You are checking an automatic alert from a outdoor and indoor surveillance camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means smoke rising from a fire. Clouds, fog, haze, steam and dust are not smoke.\nQuestion: Does the close-up show smoke from a fire?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_cv0": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_cv1": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_cv2": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_cv3": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_cv4": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_pvA": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_pvB": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is this person not wearing a safety helmet?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is this person not wearing a safety helmet?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is this person not wearing a safety helmet?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat.\nQuestion: Is this person not wearing a safety helmet?\nAnswer with Yes or No only."
+          }
+        }
+      },
+      "sh17_unfiltered": {
+        "classes": [
+          "head_no_helmet",
+          "head_helmet"
+        ],
+        "alert_classes": [
+          "head_no_helmet"
+        ],
+        "camera": "factory or workshop safety",
+        "vlm_prompts": {
+          "head_no_helmet": {
+            "question": "Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?",
+            "definition": "An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets."
+          }
+        },
+        "rendered": {
+          "crop": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          },
+          "crop_scene_def": {
+            "head_no_helmet": "You are checking an automatic alert from a factory or workshop safety camera.\nImage 1 is a close-up of the flagged region.\nImage 2 is the full camera frame; the flagged region is outlined in red.\nDefinition: An alert means a worker's head is visible without a safety helmet or hard hat. Caps, hoods, hair nets and headscarves are not helmets.\nQuestion: Is the person's head in the close-up NOT covered by a safety helmet (hard hat)?\nAnswer with Yes or No only."
+          }
+        }
+      }
+    }
+  }
+}
