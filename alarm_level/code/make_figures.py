@@ -82,8 +82,8 @@ d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "fig4_crops")
 if os.path.exists(f"{d}/fig4_meta.csv"):
     M = pd.read_csv(f"{d}/fig4_meta.csv").set_index("key")
     order = ["a_fa_rejected", "b_fa_accepted", "c_weak_hazard_confirmed", "d_hazard_rejected"]
-    head = ["Hazard-free frame:\nfalse alert removed", "Hazard-free frame:\nfalse alert kept", "Annotated hazard:\nweak box confirmed", "Annotated hazard:\nbox rejected"]
-    fmt = lambda p: "> 0.999" if p > 0.999 else ("< 0.001" if p < 0.001 else f"{p:.2f}")
+    head = ["Hazard-free frame:\nfalse alert removed", "Hazard-free frame:\nbenign flame confirmed", "Annotated hazard:\nweak box confirmed", "Annotated hazard:\nbox rejected"]
+    fmt = lambda p: "> 0.999" if p > 0.999 else ("< 0.001" if p < 0.001 else (f"{p:.3f}" if p > 0.99 else f"{p:.2f}"))
     fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.6), gridspec_kw=dict(wspace=0.08, left=0.01, right=0.99, top=0.80, bottom=0.2))
     for ax, k, L, t in zip(axs, order, "abcd", head):
         r = M.loc[k]; im = Image.open(f"{d}/{k}.png"); w, h = im.size; ox, oy = (448 - w) / 2, (448 - h) / 2
@@ -92,5 +92,5 @@ if os.path.exists(f"{d}/fig4_meta.csv"):
         ax.add_patch(Rectangle((ox + r.bx1, oy + r.by1), r.bx2 - r.bx1, r.by2 - r.by1, fill=False, lw=1.4, ec="#ffd400"))
         ax.set_title(r"$\bf{" + L + "}$  " + t, fontsize=8, loc="left")
         ax.text(0.5, -0.02, f"{['Fire', 'Smoke'][int(r.cls)]} box, score {r.score:.2f}\nQwen P(yes) {fmt(r.p_yes)}", transform=ax.transAxes, ha="center", va="top", fontsize=7)
-    fig.savefig(f"{OUT}/fig4_qualitative_examples.png", dpi=500); plt.close(fig)
+    fig.savefig(f"{OUT}/fig4_qualitative_examples.png", dpi=1200); plt.close(fig)
 print("figures written to", OUT)

@@ -10,7 +10,7 @@ neg=top[top.n_gt==0]; pos=top[(top.n_gt>0)&top.is_true]
 print("neg",len(neg),"pos",len(pos))
 picks={}
 a=neg[neg.score>=0.6]; picks["a_fa_rejected"]=a.sort_values("p_yes").iloc[0]
-picks["b_fa_accepted"]=a.sort_values("p_yes").iloc[-1]
+picks["b_fa_accepted"]=neg.sort_values("p_yes").iloc[-1]
 b=pos[pos.score<0.3]; picks["c_weak_hazard_confirmed"]=b.sort_values("p_yes").iloc[-1]
 picks["d_hazard_rejected"]=pos.sort_values("p_yes").iloc[0]
 rows=[]
