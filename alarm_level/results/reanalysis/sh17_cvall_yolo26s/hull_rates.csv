@@ -1,0 +1,5 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+sh17_cvall/yolo26s,none,8.083,145,0.1,1774,7409
+sh17_cvall/yolo26s,qwen3vl-4b,4.230,76,0.1,1774,7409
+sh17_cvall/yolo26s,sup-yolofeat,5.932,109,0.1,1774,7409
+sh17_cvall/yolo26s,qwen3vl-4b+sup-yolofeat,3.467,65,0.1,1774,7409

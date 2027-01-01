@@ -13,11 +13,14 @@ Code and results for the paper "Vision-language rescoring of top-ranked detectio
 - `code/crossdata.py` runs the cross-dataset test on Pyro-SDIS, and `code/time_cheap_verifiers.py` measures per-crop latency.
 - `code/fig4_export.py` selects the example crops, and `code/make_figures.py` draws Figs. 1 to 4.
 - `code/*.sbatch` are the Slurm scripts used on the cluster. Set `RCC_ROOT` to the project folder before submitting.
-- `results/reanalysis/<pool>_<detector>/` holds the tables behind Tables 2 to 5 and the text: `hull_rates.csv`, `hull_paired.csv`, `risk_control_clusterdev_summary.csv`, `risk_control_clusterdev_by_alpha.csv` and `population_check_clusterdev.csv`. `false_alert_floor_curves.csv` gives Table 1 and Fig. 2. The folders `verifier_comparison/`, `intervention/` and `detector_references/` hold the same rates with frame-bootstrap intervals at a single threshold and a frame-level calibration split. SH17 results come from the same script run where the SH17 files are held.
+- `results/reanalysis/<pool>_<detector>/` holds the tables behind Tables 2 to 5 and the text: `hull_rates.csv`, `hull_paired.csv`, `risk_control_clusterdev_summary.csv`, `risk_control_clusterdev_by_alpha.csv` and `population_check_clusterdev.csv`. `false_alert_floor_curves.csv` gives Table 1 and Fig. 2. The folders `verifier_comparison/`, `intervention/` and `detector_references/` hold the same rates with frame-bootstrap intervals at a single threshold and a frame-level calibration split. SH17 results (`results/reanalysis/sh17_cvall_yolo26s/`) come from the same script, run where the SH17 files are held; its candidate files and scores are not redistributed.
 - `data/` holds the inputs of every D-Fire and CCTV-Gun analysis: the candidate and frame tables (`data/candidates/<pool>/<detector>/`), the Qwen3-VL-4B scores and the cheaper verifiers' scores for the top-ranked candidates (`data/vlm_scores/<pool>/<detector>/<verifier>/crop/scores.parquet`), and the frozen prompts (`data/prompts_frozen.json`). Image paths in the frame tables point to the original dataset files, which are not redistributed. `dfire` is the frozen pool (official test split), `dfire_cvall` the merged cross-fitted pool and `cctv_gun_cvall` the CCTV-Gun pool.
 - `figures/` holds the four figures.
 
 ## Reproducing
+
+Requirements: Python 3.11 or later with numpy, pandas, scipy, scikit-learn 1.9.1, pyarrow and matplotlib.
+
 
 Run the commands from this folder.
 

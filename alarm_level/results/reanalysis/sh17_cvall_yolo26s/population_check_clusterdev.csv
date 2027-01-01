@@ -1,0 +1,4 @@
+arm,n_trials,n_returned,n_viol,viol_given_return,viol_all,max_viol_all_per_target
+none,4000,0,0,,0.0,0.0
+qwen3vl-4b,4000,129,0,0.0,0.0,0.0
+qwen3vl-4b+sup-yolofeat,4000,189,0,0.0,0.0,0.0

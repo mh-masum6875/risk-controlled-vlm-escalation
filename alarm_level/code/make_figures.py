@@ -17,7 +17,7 @@ fig = plt.figure(figsize=(7.2, 2.2)); ax = fig.add_axes([0, 0, 1, 1]); ax.set_xl
 Y, H = 11, 18.5
 boxes = [(1.0, 11.5, "Camera frame", "one image\nper decision"),
          (15.5, 14.0, "Detector", "YOLO26-S or\nRF-DETR-S;\ncandidates at\nconfidence ≥ 0.05"),
-         (32.5, 14.5, "Top-ranked crop", "highest-scoring\ncandidate, padded\n1.5×; one verifier\ncall per frame"),
+         (32.5, 14.5, "Top-ranked crop", "highest-scoring\ncandidate, padded\n1.5×; ≤ 1 verifier\ncall per frame"),
          (50.0, 13.5, "Verifier", "Qwen3-VL-4B;\nP(yes) from\nyes/no log-\nprobabilities"),
          (66.5, 14.0, "Frame score", "gradient-boosted\nfusion of detector\nsummaries and\nverifier score"),
          (83.5, 15.5, "Alert rule", "threshold set by\nexact binomial tests\n(δ = 0.05) for false-\nalert rate and\nper-class miss rate")]
@@ -29,7 +29,7 @@ for i, (x, w, t, b) in enumerate(boxes):
 for (x, w, *_), (x2, *_) in zip(boxes[:-1], boxes[1:]):
     ax.add_patch(FancyArrowPatch((x + w + 0.9, Y + H / 2), (x2 - 0.9, Y + H / 2), arrowstyle="-|>", mutation_scale=8, lw=0.9, color="#333333"))
 ax.add_patch(FancyArrowPatch((22.5, Y - 0.5), (73.5, Y - 0.5), connectionstyle="arc3,rad=0.2", arrowstyle="-|>", mutation_scale=8, lw=0.8, color="#6B6B6B", ls="--"))
-ax.text(48, 2.2, "Detector score summaries (maximum, noisy-OR, top five, counts per class) also enter the fusion step", ha="center", fontsize=7, color="#444444")
+ax.text(48, 2.2, "Detector score summaries (maximum, noisy-OR, top five, threshold counts, per-class maxima) also enter the fusion step", ha="center", fontsize=7, color="#444444")
 fig.savefig(f"{OUT}/fig1_pipeline.png", dpi=1200); plt.close(fig)
 
 # Fig. 2: false-alert floor
@@ -82,7 +82,7 @@ d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RES, "fig4_crops")
 if os.path.exists(f"{d}/fig4_meta.csv"):
     M = pd.read_csv(f"{d}/fig4_meta.csv").set_index("key")
     order = ["a_fa_rejected", "b_fa_accepted", "c_weak_hazard_confirmed", "d_hazard_rejected"]
-    head = ["Hazard-free frame:\nfalse alert removed", "Hazard-free frame:\nbenign flame confirmed", "Annotated hazard:\nweak box confirmed", "Annotated hazard:\nbox rejected"]
+    head = ["Hazard-free frame:\nconfident box, low P(yes)", "Hazard-free frame:\nbenign flame, high P(yes)", "Annotated hazard:\nweak box, high P(yes)", "Annotated hazard:\nfire box, low P(yes)"]
     fmt = lambda p: "> 0.999" if p > 0.999 else ("< 0.001" if p < 0.001 else (f"{p:.3f}" if p > 0.99 else f"{p:.2f}"))
     fig, axs = plt.subplots(1, 4, figsize=(7.2, 2.6), gridspec_kw=dict(wspace=0.08, left=0.01, right=0.99, top=0.80, bottom=0.2))
     for ax, k, L, t in zip(axs, order, "abcd", head):

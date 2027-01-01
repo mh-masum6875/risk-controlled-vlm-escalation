@@ -1,0 +1,6 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+sh17_cvall/yolo26s,none,qwen3vl-4b,3.853,2.750,4.866
+sh17_cvall/yolo26s,none,sup-yolofeat,2.151,1.265,3.008
+sh17_cvall/yolo26s,none,qwen3vl-4b+sup-yolofeat,4.616,3.470,5.689
+sh17_cvall/yolo26s,qwen3vl-4b,sup-yolofeat,-1.702,-2.583,-0.736
+sh17_cvall/yolo26s,qwen3vl-4b,qwen3vl-4b+sup-yolofeat,0.762,0.253,1.303
