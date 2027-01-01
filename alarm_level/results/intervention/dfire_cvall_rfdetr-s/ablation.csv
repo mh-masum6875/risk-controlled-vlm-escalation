@@ -1,0 +1,8 @@
+pool,arm,calls_per_1k,FA10,FA_frames10
+dfire_cvall/rfdetr-s,none,0,0.582,26.0
+dfire_cvall/rfdetr-s,uncertain 0.1<=S<0.6,115,0.546,26.0
+dfire_cvall/rfdetr-s,confident S>=0.6,545,0.346,15.0
+dfire_cvall/rfdetr-s,all top-1,707,0.244,11.0
+dfire_cvall/rfdetr-s,"random, confident budget",545,0.33,16.0
+dfire_cvall/rfdetr-s,permuted top-1,707,0.586,28.0
+dfire_cvall/rfdetr-s,strict veto,707,0.584,

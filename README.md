@@ -1,8 +1,10 @@
-# When Does Vision-Language Verification Help?
+# Vision-Language Rescoring of Top-Ranked Detections for Risk-Controlled Safety Alerts
 
-Code for the paper *When Does Vision-Language Verification Help? Risk-Controlled Escalation for Safety-Oriented Object Detection* (M. H. Masum, Z. H. Ahmed, T. M. Khan and B. Raj, under review).
+Code for the paper *Vision-Language Rescoring of Top-Ranked Detections for Risk-Controlled Safety Alerts* (M. H. Masum, Z. H. Ahmed, T. M. Khan and B. Raj).
 
-A real-time detector scores every frame. Confident detections raise an alert, weak ones are discarded, and the uncertain band in between is sent to a vision-language model (VLM). The three thresholds are calibrated with Learn then Test (Bonferroni or Pareto testing, Hoeffding-Bentkus or betting p-values), so that for a fixed pipeline and independent calibration units the probability of retaining a setting whose frame-averaged false-alert or miss risk exceeds its target is at most δ. The cheapest retained setting is deployed, and none is returned if no setting passes.
+A real-time detector scores every frame, and the highest-scoring candidate of each frame is sent to a vision-language model (VLM). The VLM's answer is combined with detector-derived frame features in a cross-fitted classifier, and the alert threshold is calibrated with exact binomial tests on the false-alert rate and on each hazard class's miss rate. The paper also states a false-alert floor that bounds every cascade which accepts confident detections without verification.
+
+The package `src/rccascade` prepares the datasets, trains the detectors, extracts candidates and computes the cached VLM scores. The frame-level fusion, the calibration, the controlled intervention, the verifier comparison and the figures of the paper are in [`alarm_level/`](alarm_level/README.md), together with the result tables behind every reported number.
 
 ## Layout
 
@@ -15,7 +17,8 @@ src/rccascade/
   calib/      threshold grid, loss tables, p-values (Hoeffding-Bentkus, WSR betting), Learn then Test, fused score
   eval/       methods and baselines, repeated partitions and draws, shift study, figures
   bench/      latency measurement
-analysis/     matched detector-only Pareto test and the permutation control reported in the paper
+alarm_level/  frame-level fusion, calibration, intervention, verifier comparison, results and figures of the paper
+analysis/     analyses of the uncertainty-band cascade (detector-only Pareto test, permutation control)
 slurm/        job scripts used on the DICC cluster (Universiti Malaya)
 tests/        pytest suite (no GPU and no datasets needed)
 ```
@@ -57,12 +60,14 @@ rcc evaluate --dataset sh17_cvall --detector yolo26s --vlm qwen3vl-4b --view cro
 
 The evaluation writes one row per method, target pair, calibration size, partition and draw. All losses and costs are computed once from cached scores, so the calibration and evaluation stages run on a CPU.
 
-## Analyses in the paper
+## Uncertainty-band cascade analyses
 
-- `analysis/det_pt.py` runs the detector-only Pareto test on the same partitions, draws and 30/70 splits as the cascade (the matched comparison of Table IV and Fig. 4).
-- `analysis/shuffle.py` runs the cascade with the VLM scores permuted within class, detector fold and detector-score bin of width 0.05 (the permutation control), and `analysis/shuffle_analyse.py` summarises it against the stored results.
-- `analysis/supplement_tables.py` evaluates the target pairs of Table IV with every calibration draw kept and writes Tables S6 to S8 of the Supplementary Material: the spread of the realised risk across draws, object-level misses by size tertile and class at the setting each method returned most often, and the lower-prevalence study on D-Fire.
-- `analysis/verifier_examples.py` lists the escalation-band candidates from which the Fig. 6 examples were chosen (`select`) and draws the figure from the original images (`draw`).
+The package also implements the conventional cascade in which only detections in an uncertainty band are sent to the VLM, with its three thresholds calibrated by Learn then Test.
+
+- `analysis/det_pt.py` runs the detector-only Pareto test on the same partitions, draws and splits as the band cascade.
+- `analysis/shuffle.py` runs the band cascade with the VLM scores permuted within class, detector fold and detector-score bin of width 0.05, and `analysis/shuffle_analyse.py` summarises it against the stored results.
+- `analysis/supplement_tables.py` evaluates selected target pairs with every calibration draw kept: the spread of the realised risk across draws, object-level misses by size tertile and class, and a lower-prevalence study on D-Fire.
+- `analysis/verifier_examples.py` lists band candidates for qualitative examples (`select`) and draws them from the original images (`draw`).
 
 ## Licence
 

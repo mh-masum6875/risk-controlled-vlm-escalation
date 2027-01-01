@@ -1,0 +1,8 @@
+pool,arm,calls_per_1k,FA@all0.05,FA@all0.1,FA@all0.2,FA@worst0.05,FA@worst0.1,FA@worst0.2,FA_frames@0.10,neg_frames
+dfire_cvall/rfdetr-s,none,0,1.137,0.582,0.222,1.092,0.556,0.215,26,4458
+dfire_cvall/rfdetr-s,qwen3vl-4b,707,0.633,0.244,0.075,0.57,0.223,0.066,11,4458
+dfire_cvall/rfdetr-s,sup-yolofeat,707,0.791,0.315,0.092,0.738,0.291,0.088,15,4458
+dfire_cvall/rfdetr-s,siglip-zeroshot,707,1.13,0.566,0.144,1.048,0.53,0.133,25,4458
+dfire_cvall/rfdetr-s,siglip-probe,707,1.232,0.531,0.11,1.17,0.5,0.108,24,4458
+dfire_cvall/rfdetr-s,qwen3vl-4b+sup-yolofeat,707,0.402,0.169,0.04,0.36,0.155,0.035,8,4458
+dfire_cvall/rfdetr-s,qwen3vl-4b+siglip-probe,707,0.787,0.209,0.089,0.729,0.193,0.086,10,4458

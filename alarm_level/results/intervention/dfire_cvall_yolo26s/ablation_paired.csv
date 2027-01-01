@@ -1,0 +1,7 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+dfire_cvall/yolo26s,none,all top-1,0.858,0.539,1.165
+dfire_cvall/yolo26s,none,uncertain 0.1<=S<0.6,0.192,0.0,0.405
+dfire_cvall/yolo26s,none,confident S>=0.6,0.614,0.381,0.878
+dfire_cvall/yolo26s,confident S>=0.6,"random, confident budget",-0.037,-0.204,0.136
+dfire_cvall/yolo26s,none,permuted top-1,0.041,-0.09,0.181
+dfire_cvall/yolo26s,uncertain 0.1<=S<0.6,confident S>=0.6,0.422,0.179,0.689

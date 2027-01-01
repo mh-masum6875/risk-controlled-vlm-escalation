@@ -1,0 +1,13 @@
+ref,arm,FA_frames,diff_pp,ci_lo,ci_hi
+none,qwen3vl-4b,"(2, 1)",0.114,0.0,0.356
+none,sup-yolofeat,"(2, 2)",0.0,0.0,0.0
+none,siglip-zeroshot,"(2, 2)",0.0,0.0,0.0
+none,siglip-probe,"(2, 2)",0.0,0.0,0.0
+none,qwen3vl-4b+sup-yolofeat,"(2, 1)",0.114,0.0,0.356
+none,qwen3vl-4b+siglip-probe,"(2, 1)",0.114,0.0,0.356
+qwen3vl-4b,none,"(1, 2)",-0.114,-0.356,0.0
+qwen3vl-4b,sup-yolofeat,"(1, 2)",-0.114,-0.356,0.0
+qwen3vl-4b,siglip-zeroshot,"(1, 2)",-0.114,-0.356,0.0
+qwen3vl-4b,siglip-probe,"(1, 2)",-0.114,-0.356,0.0
+qwen3vl-4b,qwen3vl-4b+sup-yolofeat,"(1, 1)",0.0,0.0,0.0
+qwen3vl-4b,qwen3vl-4b+siglip-probe,"(1, 1)",0.0,0.0,0.0

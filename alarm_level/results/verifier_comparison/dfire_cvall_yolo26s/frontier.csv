@@ -1,0 +1,8 @@
+pool,arm,calls_per_1k,FA@all0.05,FA@all0.1,FA@all0.2,FA@worst0.05,FA@worst0.1,FA@worst0.2,FA_frames@0.10,neg_frames
+dfire_cvall/yolo26s,none,0,2.077,1.397,0.889,2.021,1.377,0.871,63,4458
+dfire_cvall/yolo26s,qwen3vl-4b,634,1.205,0.533,0.19,1.12,0.475,0.177,25,4458
+dfire_cvall/yolo26s,sup-yolofeat,634,1.922,0.973,0.46,1.864,0.914,0.427,44,4458
+dfire_cvall/yolo26s,siglip-zeroshot,634,1.626,0.721,0.318,1.595,0.69,0.305,32,4458
+dfire_cvall/yolo26s,siglip-probe,634,1.681,0.806,0.384,1.647,0.772,0.335,36,4458
+dfire_cvall/yolo26s,qwen3vl-4b+sup-yolofeat,634,0.993,0.358,0.041,0.942,0.296,0.023,16,4458
+dfire_cvall/yolo26s,qwen3vl-4b+siglip-probe,634,1.043,0.428,0.113,0.927,0.334,0.095,19,4458

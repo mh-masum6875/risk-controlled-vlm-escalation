@@ -1,0 +1,7 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+dfire/rfdetr-s,none,all top-1,0.115,0.0,0.353
+dfire/rfdetr-s,none,uncertain 0.1<=S<0.6,0.0,0.0,0.0
+dfire/rfdetr-s,none,confident S>=0.6,0.0,0.0,0.0
+dfire/rfdetr-s,confident S>=0.6,"random, confident budget",-0.0,0.0,0.0
+dfire/rfdetr-s,none,permuted top-1,0.0,0.0,0.0
+dfire/rfdetr-s,uncertain 0.1<=S<0.6,confident S>=0.6,0.0,0.0,0.0

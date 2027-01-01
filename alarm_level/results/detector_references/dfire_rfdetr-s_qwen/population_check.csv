@@ -1,0 +1,3 @@
+arm,returned,pop_viol_all,pop_viol_given_return,n_returned,n_viol
+none,0.3415,0.0,0.0,1366,0
+qwen3vl-4b,0.36075,0.0,0.0,1443,0

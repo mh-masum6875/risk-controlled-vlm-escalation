@@ -1,0 +1,2 @@
+pool,arm,calls_per_1k,FA@all0.05,FA@all0.1,FA@all0.2,FA@worst0.05,FA@worst0.1,FA@worst0.2,FA_frames@0.10,neg_frames
+dfire/rfdetr-m,none,0,0.631,0.265,0.0,0.535,0.204,0.0,3,872

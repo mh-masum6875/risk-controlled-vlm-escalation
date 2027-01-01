@@ -1,0 +1,13 @@
+ref,arm,FA_frames,diff_pp,ci_lo,ci_hi
+none,qwen3vl-4b,"(63, 25)",0.868,0.572,1.2
+none,sup-yolofeat,"(63, 44)",0.446,0.204,0.702
+none,siglip-zeroshot,"(63, 32)",0.705,0.442,0.985
+none,siglip-probe,"(63, 36)",0.61,0.355,0.873
+none,qwen3vl-4b+sup-yolofeat,"(63, 16)",1.061,0.726,1.376
+none,qwen3vl-4b+siglip-probe,"(63, 19)",0.994,0.696,1.296
+qwen3vl-4b,none,"(25, 63)",-0.868,-1.2,-0.572
+qwen3vl-4b,sup-yolofeat,"(25, 44)",-0.422,-0.715,-0.135
+qwen3vl-4b,siglip-zeroshot,"(25, 32)",-0.162,-0.382,0.023
+qwen3vl-4b,siglip-probe,"(25, 36)",-0.257,-0.536,-0.022
+qwen3vl-4b,qwen3vl-4b+sup-yolofeat,"(25, 16)",0.194,0.046,0.358
+qwen3vl-4b,qwen3vl-4b+siglip-probe,"(25, 19)",0.126,-0.022,0.294

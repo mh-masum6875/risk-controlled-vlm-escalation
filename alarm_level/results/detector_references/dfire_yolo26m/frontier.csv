@@ -1,0 +1,2 @@
+pool,arm,calls_per_1k,FA@all0.05,FA@all0.1,FA@all0.2,FA@worst0.05,FA@worst0.1,FA@worst0.2,FA_frames@0.10,neg_frames
+dfire/yolo26m,none,0,0.83,0.541,0.297,0.744,0.533,0.273,5,872

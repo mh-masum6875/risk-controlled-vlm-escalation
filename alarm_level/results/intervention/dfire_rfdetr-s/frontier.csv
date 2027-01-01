@@ -1,0 +1,3 @@
+pool,arm,calls_per_1k,FA@all0.05,FA@all0.1,FA@all0.2,FA@worst0.05,FA@worst0.1,FA@worst0.2,FA_frames@0.10,neg_frames
+dfire/rfdetr-s,none,0,0.217,0.17,0.076,0.215,0.167,0.07,2,872
+dfire/rfdetr-s,qwen3vl-4b,728,0.099,0.062,0.0,0.096,0.055,0.0,1,872

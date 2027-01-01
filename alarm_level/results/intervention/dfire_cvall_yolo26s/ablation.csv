@@ -1,0 +1,8 @@
+pool,arm,calls_per_1k,FA10,FA_frames10
+dfire_cvall/yolo26s,none,0,1.397,63.0
+dfire_cvall/yolo26s,uncertain 0.1<=S<0.6,79,1.196,55.0
+dfire_cvall/yolo26s,confident S>=0.6,546,0.804,36.0
+dfire_cvall/yolo26s,all top-1,634,0.533,25.0
+dfire_cvall/yolo26s,"random, confident budget",546,0.816,38.0
+dfire_cvall/yolo26s,permuted top-1,634,1.32,62.0
+dfire_cvall/yolo26s,strict veto,634,0.678,
