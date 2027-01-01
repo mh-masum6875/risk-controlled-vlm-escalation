@@ -1,0 +1,2 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+dfire/rfdetr-m,none,qwen3vl-4b,0.135,-0.163,0.438

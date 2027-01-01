@@ -1,0 +1,3 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+dfire/yolo26m,none,0.541,5,0.1004,872,2191
+dfire/yolo26m,qwen3vl-4b,0.113,2,0.1004,872,2191

@@ -1,0 +1,14 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+dfire_cvall/rfdetr-s,none,0.582,26,0.1001,4458,10161
+dfire_cvall/rfdetr-s,qwen3vl-4b,0.244,11,0.1001,4458,10161
+dfire_cvall/rfdetr-s,sup-yolofeat,0.315,15,0.1001,4458,10161
+dfire_cvall/rfdetr-s,siglip-zeroshot,0.566,25,0.1001,4458,10161
+dfire_cvall/rfdetr-s,siglip-probe,0.531,24,0.1001,4458,10161
+dfire_cvall/rfdetr-s,qwen3vl-4b+sup-yolofeat,0.169,8,0.1001,4458,10161
+dfire_cvall/rfdetr-s,qwen3vl-4b+siglip-probe,0.209,10,0.1001,4458,10161
+dfire_cvall/rfdetr-s,uncertain 0.1<=S<0.6,0.546,26,0.1001,4458,10161
+dfire_cvall/rfdetr-s,confident S>=0.6,0.346,15,0.1001,4458,10161
+dfire_cvall/rfdetr-s,"random, confident budget",0.33,16,0.1001,4458,10161
+dfire_cvall/rfdetr-s,permuted top-1,0.586,28,0.1001,4458,10161
+dfire_cvall/rfdetr-s,auto-accept S>=0.6 + uncertain,1.099,49,0.1001,4458,10161
+dfire_cvall/rfdetr-s,auto-accept S>=0.6 + detector-only,1.102,50,0.1001,4458,10161

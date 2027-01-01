@@ -1,0 +1,28 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+dfire/rfdetr-s,none,qwen3vl-4b,0.108,0.0,0.324
+dfire/rfdetr-s,none,sup-yolofeat,-0.037,-0.086,0.003
+dfire/rfdetr-s,none,siglip-zeroshot,0.054,0.0,0.163
+dfire/rfdetr-s,none,siglip-probe,0.012,-0.023,0.145
+dfire/rfdetr-s,none,qwen3vl-4b+sup-yolofeat,0.07,-0.044,0.264
+dfire/rfdetr-s,none,qwen3vl-4b+siglip-probe,0.123,0.0,0.342
+dfire/rfdetr-s,none,uncertain 0.1<=S<0.6,-0.016,-0.053,0.055
+dfire/rfdetr-s,none,confident S>=0.6,0.04,0.0,0.181
+dfire/rfdetr-s,none,"random, confident budget",0.026,0.0,0.079
+dfire/rfdetr-s,none,permuted top-1,-0.034,-0.086,0.0
+dfire/rfdetr-s,none,auto-accept S>=0.6 + uncertain,-0.059,-0.369,0.2
+dfire/rfdetr-s,none,auto-accept S>=0.6 + detector-only,-0.059,-0.368,0.216
+dfire/rfdetr-s,qwen3vl-4b,sup-yolofeat,-0.145,-0.403,0.0
+dfire/rfdetr-s,qwen3vl-4b,siglip-zeroshot,-0.053,-0.193,0.028
+dfire/rfdetr-s,qwen3vl-4b,siglip-probe,-0.095,-0.315,0.065
+dfire/rfdetr-s,qwen3vl-4b,qwen3vl-4b+sup-yolofeat,-0.038,-0.132,0.0
+dfire/rfdetr-s,qwen3vl-4b,qwen3vl-4b+siglip-probe,0.015,0.0,0.065
+dfire/rfdetr-s,qwen3vl-4b,uncertain 0.1<=S<0.6,-0.123,-0.32,0.0
+dfire/rfdetr-s,qwen3vl-4b,confident S>=0.6,-0.068,-0.223,0.097
+dfire/rfdetr-s,qwen3vl-4b,"random, confident budget",-0.082,-0.251,0.0
+dfire/rfdetr-s,qwen3vl-4b,permuted top-1,-0.142,-0.396,0.0
+dfire/rfdetr-s,qwen3vl-4b,auto-accept S>=0.6 + uncertain,-0.167,-0.571,0.118
+dfire/rfdetr-s,qwen3vl-4b,auto-accept S>=0.6 + detector-only,-0.167,-0.57,0.129
+dfire/rfdetr-s,confident S>=0.6,"random, confident budget",-0.014,-0.125,0.004
+dfire/rfdetr-s,uncertain 0.1<=S<0.6,confident S>=0.6,0.055,-0.012,0.223
+dfire/rfdetr-s,auto-accept S>=0.6 + uncertain,qwen3vl-4b,0.167,-0.118,0.571
+dfire/rfdetr-s,auto-accept S>=0.6 + uncertain,uncertain 0.1<=S<0.6,0.044,-0.246,0.384

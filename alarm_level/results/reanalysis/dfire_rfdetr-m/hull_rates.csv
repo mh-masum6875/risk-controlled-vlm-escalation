@@ -1,0 +1,3 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+dfire/rfdetr-m,none,0.265,3,0.1004,872,2191
+dfire/rfdetr-m,qwen3vl-4b,0.13,2,0.1004,872,2191

@@ -1,0 +1,9 @@
+arm,returned,viol_all,viol_given_return,median_test_fa
+detector_max,0.337,0.041,0.1217,0.0144
+none,0.463,0.062,0.1339,0.0056
+qwen3vl-4b,0.577,0.078,0.1352,0.0036
+qwen3vl-4b+siglip-probe,0.568,0.062,0.1092,0.0031
+qwen3vl-4b+sup-yolofeat,0.699,0.038,0.0544,0.0024
+siglip-probe,0.47,0.063,0.134,0.0049
+siglip-zeroshot,0.471,0.058,0.1231,0.0054
+sup-yolofeat,0.594,0.022,0.037,0.0025

@@ -1,0 +1,2 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+dfire/yolo26m,none,qwen3vl-4b,0.429,0.018,0.874

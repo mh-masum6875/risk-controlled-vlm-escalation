@@ -1,0 +1,3 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+cctv_gun_cvall/rfdetr-s,none,32.301,123,0.1004,376,638
+cctv_gun_cvall/rfdetr-s,qwen3vl-4b,29.422,114,0.1004,376,638
