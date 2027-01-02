@@ -46,7 +46,7 @@ echo "== start $(date)"
     ds=pyro_sdis_cv$i
     isdone scored_$ds && continue
     echo "== score $ds start $(date)"
-    python -m rccascade score --dataset $ds --detector yolo26s --vlm qwen3vl-4b --view crop --shard 0 --num-shards 1 || exit 1
+    VLLM_ENABLE_V1_MULTIPROCESSING=0 python $R/pyro/vllm_nonnvml.py score --dataset $ds --detector yolo26s --vlm qwen3vl-4b --view crop --shard 0 --num-shards 1 || exit 1
     python -m rccascade score-merge --dataset $ds --detector yolo26s --vlm qwen3vl-4b --view crop || exit 1
     tar czf $B/${ds}_vlm_scores.tgz outputs/vlm_scores/$ds
     mark scored_$ds
