@@ -1,0 +1,9 @@
+pool,arm,FA10,FA_frames10,miss_at_count_threshold,neg_frames,clusters
+pyro_sdis_cvall/yolo26s,none,8.694,129,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,7.785,113,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,uncertain 0.1<=S<0.6,8.495,125,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,confident S>=0.6,8.453,125,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,"random, confident budget",8.543,126,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,permuted top-1,8.138,122,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,auto-accept S>=0.6 + uncertain,8.013,118,0.1002,1455,200
+pyro_sdis_cvall/yolo26s,auto-accept S>=0.6 + detector-only,8.292,125,0.1002,1455,200

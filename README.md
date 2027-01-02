@@ -11,13 +11,14 @@ The package `src/rccascade` prepares the datasets, trains the detectors, extract
 ```
 configs/      datasets/*.yaml, detectors.yaml, vlm.yaml, experiment*.yaml
 src/rccascade/
-  data/       SH17, D-Fire and CCTV-Gun converters, grouping, cross-fitting folds and merge
+  data/       SH17, D-Fire, CCTV-Gun and Pyro-SDIS converters, grouping, cross-fitting folds and merge
   detect/     detector training (YOLO26, RF-DETR) and candidate extraction
   vlm/        crops, frozen prompts, cached VLM scoring (vLLM)
   calib/      threshold grid, loss tables, p-values (Hoeffding-Bentkus, WSR betting), Learn then Test, fused score
   eval/       methods and baselines, repeated partitions and draws, shift study, figures
   bench/      latency measurement
 alarm_level/  frame-level fusion, calibration, intervention, verifier comparison, results and figures of the paper
+pyro_sdis/    download, camera grouping, prompt freezing and the resumable single-GPU run for Pyro-SDIS
 analysis/     analyses of the uncertainty-band cascade (detector-only Pareto test, permutation control)
 slurm/        job scripts used on the DICC cluster (Universiti Malaya)
 tests/        pytest suite (no GPU and no datasets needed)
@@ -41,8 +42,9 @@ All datasets are public and are not redistributed here:
 | SH17 | github.com/ahmadmughees/sh17dataset | CC BY-NC-SA 4.0 |
 | D-Fire | github.com/gaia-solutions-on-demand/DFireDataset | as stated by the authors |
 | CCTV-Gun | github.com/srikarym/CCTV-Gun (USRT and UCF-Crime sources) | terms of each source |
+| Pyro-SDIS | huggingface.co/datasets/pyronear/pyro-sdis (v2.0, revision ebfc02d) | Apache 2.0 |
 
-Set `DATA_ROOT` and `WORK_ROOT` (see `slurm/env.sh`) and place each dataset as its config in `configs/datasets/` expects. The SH17 head-without-helmet labels are derived by `rccascade prepare`.
+Set `DATA_ROOT` and `WORK_ROOT` (see `slurm/env.sh`) and place each dataset as its config in `configs/datasets/` expects. The SH17 head-without-helmet labels are derived by `rccascade prepare`. Pyro-SDIS is downloaded and converted by `pyro_sdis/download_pyro.py`; its scene clusters join each camera with its fine near-duplicate clusters (`pyro_sdis/merge_camera.py`), so every fold holds out whole cameras, and its smoke prompt is the frozen D-Fire one, frozen again in its own file by `pyro_sdis/freeze_pyro.py`.
 
 ## Pipeline
 

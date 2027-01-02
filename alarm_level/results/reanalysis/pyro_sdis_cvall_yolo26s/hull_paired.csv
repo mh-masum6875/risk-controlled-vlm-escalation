@@ -1,0 +1,18 @@
+pool,a,b,diff_pp,ci_lo,ci_hi
+pyro_sdis_cvall/yolo26s,none,qwen3vl-4b,0.909,-0.268,1.571
+pyro_sdis_cvall/yolo26s,none,uncertain 0.1<=S<0.6,0.199,-0.928,0.979
+pyro_sdis_cvall/yolo26s,none,confident S>=0.6,0.241,-0.192,0.678
+pyro_sdis_cvall/yolo26s,none,"random, confident budget",0.151,-0.439,1.068
+pyro_sdis_cvall/yolo26s,none,permuted top-1,0.556,-0.556,1.38
+pyro_sdis_cvall/yolo26s,none,auto-accept S>=0.6 + uncertain,0.681,-0.507,1.458
+pyro_sdis_cvall/yolo26s,none,auto-accept S>=0.6 + detector-only,0.401,0.039,0.955
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,uncertain 0.1<=S<0.6,-0.71,-1.366,0.114
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,confident S>=0.6,-0.668,-1.287,0.489
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,"random, confident budget",-0.758,-1.262,0.566
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,permuted top-1,-0.353,-1.399,1.055
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,auto-accept S>=0.6 + uncertain,-0.228,-0.941,0.487
+pyro_sdis_cvall/yolo26s,qwen3vl-4b,auto-accept S>=0.6 + detector-only,-0.507,-1.236,0.665
+pyro_sdis_cvall/yolo26s,confident S>=0.6,"random, confident budget",-0.09,-0.651,0.838
+pyro_sdis_cvall/yolo26s,uncertain 0.1<=S<0.6,confident S>=0.6,0.042,-0.766,1.198
+pyro_sdis_cvall/yolo26s,auto-accept S>=0.6 + uncertain,qwen3vl-4b,0.228,-0.487,0.941
+pyro_sdis_cvall/yolo26s,auto-accept S>=0.6 + uncertain,uncertain 0.1<=S<0.6,-0.482,-1.026,-0.04

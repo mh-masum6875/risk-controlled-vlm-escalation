@@ -1,0 +1,5 @@
+Pyro-SDIS (pyronear/pyro-sdis, revision main, sha ebfc02d0cba7f7dfe0623d13bcf0f0aa8a38e3ee), cross-fitted YOLO26-S pool
+frames 5129, hazardous 3674, hazard-free 1455, candidates 7171, frames with a candidate (verifier calls) 3874
+hazard-free frames with S >= 0.6: 25 ; scene clusters (camera joined with <= 4-bit duplicate clusters): 200
+folds: whole clusters, 2230 to 2231 frames each; det_val 1225 frames (whole cameras)
+detector (last epoch, det_val): mAP50 0.66 to 0.67, mAP50-95 0.33 to 0.35 for folds 0 and 1

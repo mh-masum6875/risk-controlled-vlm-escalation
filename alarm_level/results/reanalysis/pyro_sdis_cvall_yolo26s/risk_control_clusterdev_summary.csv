@@ -1,0 +1,4 @@
+arm,returned,viol_all,viol_given_return,median_test_fa
+detector_max,0.0,0.0,,
+none,0.001,0.001,1.0,0.0562
+qwen3vl-4b,0.0,0.0,,

@@ -4,12 +4,12 @@ from __future__ import annotations
 import numpy as np
 
 from ..utils import LOG, dataset_dir, save_json
-from . import cctv_gun, dfire, sh17
+from . import cctv_gun, dfire, pyro_sdis, sh17
 from .export import assign_export_names, default_link_mode, export_coco, export_yolo
 from .grouping import assign_groups, min_hamming_to
 from .manifest import summarize, write_manifest
 
-LOADERS = {"sh17": sh17.load, "dfire": dfire.load, "cctv_gun": cctv_gun.load}
+LOADERS = {"sh17": sh17.load, "dfire": dfire.load, "cctv_gun": cctv_gun.load, "pyro_sdis": pyro_sdis.load}
 
 
 def map_split(cfg: dict, frame: dict) -> str:

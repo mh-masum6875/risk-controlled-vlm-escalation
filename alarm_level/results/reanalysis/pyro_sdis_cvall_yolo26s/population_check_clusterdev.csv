@@ -1,0 +1,3 @@
+arm,n_trials,n_returned,n_viol,viol_given_return,viol_all,max_viol_all_per_target
+none,4000,2,2,1.0,0.0005,0.01
+qwen3vl-4b,4000,1,0,0.0,0.0,0.0
