@@ -1,4 +1,5 @@
-"""Join every camera's frames into one coarse group (union with the pHash coarse groups) in a prepared manifest.
+"""Set each frame's coarse group to its camera joined with its fine near-duplicate clusters (pHash <= 4 bits).
+The 10-bit pHash groups chain different hilltop cameras together, so they are kept only as coarse_group_phash.
 usage: python merge_camera.py <dataset>"""
 import json, shutil, sys
 from collections import Counter
@@ -30,15 +31,15 @@ def union(a, b):
 
 cams = Counter()
 for f in frames:
-    find("c:" + f["coarse_group"])
+    find("d:%d" % f["dup_cluster"])
     if f.get("has_video_key"):
-        union("c:" + f["coarse_group"], "v:" + f["video_key"])
+        union("d:%d" % f["dup_cluster"], "v:" + f["video_key"])
         cams[f["video_key"]] += 1
-roots = sorted({find("c:" + f["coarse_group"]) for f in frames})
+roots = sorted({find("d:%d" % f["dup_cluster"]) for f in frames})
 label = {r: f"m{i}" for i, r in enumerate(roots)}
 for f in frames:
     f["coarse_group_phash"] = f["coarse_group"]
-    f["coarse_group"] = label[find("c:" + f["coarse_group"])]
+    f["coarse_group"] = label[find("d:%d" % f["dup_cluster"])]
 write_manifest(frames, path)
 univ = [f for f in frames if f["split"] in ("train", "pool", "pool_leak", "pool_dup")]
 size = Counter(f["coarse_group"] for f in univ)
